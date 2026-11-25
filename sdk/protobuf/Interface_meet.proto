@@ -26,6 +26,37 @@ import "Interface_Macro.proto";
 //#define MEET_COMPLEXCACHE_FLAG_MEETSIGN				0x0000000000000400 //发送会议签到
 //#define MEET_COMPLEXCACHE_FLAG_TABLECARD			0x0000000000000800 //发送会议桌牌
 
+
+//----------会议类型----------
+//会议类型
+enum Pb_MeetType 
+{
+//#define TYPEMEET_LITTLEMASK    0x1F //会议类型低位掩码 保存会议类型 - 最大31种会议
+//#define TYPEMEET_BIGMASK       0xE0 //会议类型高位掩码 保存会议属性
+
+Pb_type_meeting_normal=    0x00; //一般会议
+Pb_type_meeting_executive= 0x01; //机密会议-兼容以前的保密会议
+Pb_type_meeting_Party=     0x02; //党委会
+Pb_type_meeting_Standing=  0x03; //常委会
+Pb_type_meeting_Director=  0x04; //董事会
+Pb_type_meeting_Special=   0x05; //专委会
+Pb_type_meeting_Finance=   0x06; //财审会
+Pb_type_meeting_gov=       0x07; //政务会
+Pb_type_meeting_law=       0x08; //法务会
+Pb_type_meeting_company=   0x09; //企业会
+Pb_type_meeting_school=    0x0a; //学校会
+Pb_type_meeting_org=       0x0b; //机构会
+Pb_type_meeting_free=      0x0c; //自由会
+
+//标志位，和上面的类型组合
+Pb_type_meeting_autoclose= 0x10; //自动结束
+Pb_type_meeting_secret=    0x20; //保密
+Pb_type_meeting_autostart= 0x40; //自动开始
+
+//#define GET_MEET_TYPE(T)  (T & TYPEMEET_LITTLEMASK) //获取会议类型
+//#define IS_SECRET_MEET(T)  (((T & TYPEMEET_LITTLEMASK) == type_meeting_executive) || (T & type_meeting_secret)) //判断会议是否有保密属性
+}
+
 //复合查询会议
 //call
 //type:Pb_TYPE_MEET_INTERFACE_MEETINFO
@@ -49,7 +80,7 @@ message pbui_Item_MeetMeetInfo
 	bytes			name=2; //名称
 	fixed32			roomId=3; //会场ID，即会议室 
 	bytes			roomname=4; //名称查询返回有效,其它情况不使用,也不需要赋值
-	fixed32			secrecy=5; //是否为保密会议 1为密保会议
+	fixed32			secrecy=5; //会议类型 参见Pb_MeetType
 	fixed64			startTime=6; //开始时间 单位:秒
 	fixed64			endTime=7;   //结束时间 单位:秒
 	fixed32			signin_type=8;//签到类型
@@ -92,21 +123,58 @@ message pbui_Type_FastCreateMeet
 	{
 	"name":"会议名称",
 	"type":"0",//会议类型
+	"status":"0",//会议状态 可选 参见MEETING_STATUS 仅新增才有效
 	"starttime":"",//UTC 秒数
 	"endtime":"",//UTC 秒数
 	"signin_type":"0",//签到类型
 	"managerid":"0",//管理ID
 	"passwd":"",//签到密码  可选
 	"ordername":"",//预约者 可选
+	"agendatype":"",//议题类型 可选
+	"agendadesc":"",//文本议题 可选
+	"agendafile":"",//文件议题 可选
+	"nomember":1,//不添加参会人
 	"member":  //可选
 	[
-	{"name::"陈工","company":"xx","job":"xx","phone","123456","password":"123456"}
-	{"name::"陈工","company":"xx","job":"xx","phone","123456","password":"123456"},
-	{"name::"陈工","company":"xx","job":"xx","phone","123456","password":"123456"}
+	{"name::"陈工","company":"xx","job":"xx","comment":"xx","phone","123456","email":"xx","password":"123456","perm":"0xff","role":3,"devid":"0x1100000"}
+	{"name::"陈工","company":"xx","job":"xx","comment":"xx","phone","123456","email":"xx","password":"123456","perm":"0xff","role":4,"devid":"0x1100001"},
+	{"name::"陈工","company":"xx","job":"xx","comment":"xx","phone","123456","email":"xx","password":"123456","perm":"0xff","role":1,"devid":"0x1100002"}
+	],
+	"agenda":  //议题 可选
+	[
+	{
+	"flag":"",//参见 FASTMEET_AGENDAFLAG_DIR
+	"desc:"",//议题内容 不限长，可以使用json格式，为json时a 是议题标题
+	"starttime":"",//议题设置的开始时间 UTC 秒数 eg:1683854858 可选
+	"endtime":"",//议题设置的结束时间  UTC 秒数 eg:1683891858 可选
+	"passwd":"",//议题设置访问密码 限长8字节 可选
+	"perm":[0,2],//议题黑名单，数值对应了Member中的参会人索引从0开始，指定member时才有效，会设置到目录权限中
+	"vote":{
+		"item":["同意","不同意","弃权"],//可选 内容 
+		"seltype":"0",//可选 0=单选 =1多选
+		"mode":"1",// 可选 类型 0=匿名 =1记名
+		"timeouts":"600",//可选 发起后自动结束的秒数
+		"per":"50",//可选 通过比例
+		"flag":"0"//可选 投票对应的标志位 
+	}
+	}
+	],
+	"userdef":  //会议自定义数据 可选
+	[
+	{
+	"id":"1",//数据id
+	"text:"",//数据 不限长，可以使用json格式
+	}
 	],
 	}
 	*/
 }
+
+/*批量删除会议使用pbui_Type_SmartJsonProtol 参见Interface_base.proto
+{
+"data":[1,2]
+}
+*/
 
 //快速创建会议成功通知
 //callback
@@ -135,7 +203,7 @@ message pbui_Type_OfflineMeetInfo
 	"meetname":"", //会议名称
 	"roomId":"", //会场ID，即会议室
 	"roomname":"", //会议室名称
-	"secrecy":"",  //是否为保密会议 1为密保会议
+	"secrecy":"",  //会议类型  参见Pb_MeetType
 	"starttime":"", //开始时间 单位:秒
 	"endtime":"",  //结束时间 单位:秒
 	"signin_type":"", //签到类型

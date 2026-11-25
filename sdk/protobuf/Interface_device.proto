@@ -649,6 +649,7 @@ Pb_TEXTBRODCAST_TYPE_JSON=		  7; //json文本信息，用户自定义使用 {"mo
 
 
 //texttype=TEXTBRODCAST_TYPE_JSON时,json的mode
+//对应的json协议约定参见meetuserdef.h文件
 enum Pb_TextBroadcast_JsonMode 
 {
 Pb_ResShowMode_zero=		0; //
@@ -661,6 +662,26 @@ Pb_ResShowMode_newvote=		6; //新投票 id对应的是新投票id  数组
 Pb_ResShowMode_image=		7; //显示指定的图片 未实现
 Pb_ResShowMode_fold=		8; //折叠议题将议题附件隐藏 如果id数组为空默认是全部议题
 Pb_ResShowMode_expand=		9; //展开议题将议题附件显示 如果id数组为空默认是全部议题
+Pb_ResShowMode_file=	    10; //参会人向主持人|管理员|秘书角色获取他当前正在打开的文档ID
+Pb_ResShowMode_notify=	    11; //向参人发送一些消息提示
+Pb_ResShowMode_recogn=	    12; //和会议记录设备的通讯
+Pb_ResShowMode_notifynewvote=	13; //新投票-提醒参会人投票 id对应的是投票id 数组
+Pb_ResShowMode_closeVote=	14; //关闭单个投票窗口 998=单个 999=批量
+Pb_ResShowMode_skipnewvote=	15; //新投票-跳过参会人投票 id对应的是投票id 数组
+}
+
+//语音转写软件控制码
+//对应的json协议约定参见meetuserdef.h 文件 Pb_ResShowMode_recogn的协议约定
+enum Pb_Recognition_oper 
+{
+Pb_RECOGNITION_OPER_ZERO=  0; //
+Pb_RECOGNITION_OPER_START=  1; //通知会议记录设备开始采集或识别
+Pb_RECOGNITION_OPER_STOP=   2; //通知会议记录设备停止采集或识别
+Pb_RECOGNITION_OPER_UPLOAD= 3; //通知会议记录设备停止采集识别并上传录音和转写内容
+Pb_RECOGNITION_OPER_CLEAR=  4; //通知会议记录设备停止采集识别并清空数据
+Pb_RECOGNITION_OPER_CLOSE=  5; //通知会议记录设备停止采集识别,上传数据，然后清空数据
+Pb_RECOGNITION_OPER_STATUS= 6; //获取会议记录设备采集状态数据
+Pb_RECOGNITION_OPER_RESULT= 7; //获取会议记录设备的转写原始结果
 
 }
 

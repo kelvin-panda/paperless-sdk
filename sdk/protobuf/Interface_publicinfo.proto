@@ -80,13 +80,16 @@ PB_COMPLEX_PUBLIC_TYP_ZERO=0;
 PB_COMPLEX_PUBLIC_TYP_ADMIN=   1;//typ=1指管理员,id1是管理员id
 PB_COMPLEX_PUBLIC_TYP_PEOPLE=  2;//typ=2指常用人员,id1是常用人员id
 PB_COMPLEX_PUBLIC_TYP_DEVICE=  3;//typ=3指设备,id1是设备id
+PB_COMPLEX_PUBLIC_TYP_MEET=    4;//typ=4指会议,id1是会议id
+PB_COMPLEX_PUBLIC_TYP_FILE=    5;//typ=5指平台文件，文件保存公共的数据,id1是文件id
+
 }
 
 //typ=COMPLEX_PUBLIC_TYP_ADMIN
-enum Pb_CMX_PUBFILE_DATAID
+enum Pb_CMX_PUBADMIN_DATAID
 {
-Pb_CMX_PUBFILE_DATAID_ZERO=0;
-Pb_CMX_PUBFILE_DATAID_BASE= 1; //管理员的基本信息
+Pb_CMX_PUBADMIN_DATAID_ZERO=0;
+Pb_CMX_PUBADMIN_DATAID_BASE= 1; //管理员的基本信息
 }
 /*
 {
@@ -107,6 +110,45 @@ enum Pb_CMX_PUBDEVICE_DATAID
 {
 Pb_CMX_PUBDEVICE_DATAID_ZERO=0;
 Pb_CMX_PUBDEVICE_DATAID_BASE= 1; //设备的基本信息
+}
+/*
+{
+}
+*/
+
+
+//typ=COMPLEX_PUBLIC_TYP_MEET
+enum Pb_CMX_PUBMEET_DATAID
+{
+Pb_CMX_PUBMEET_DATAID_ZERO=0;
+Pb_CMX_PUBMEET_DATAID_BASE= 1; //会议的基本信息
+}
+
+//周期会议模式
+enum Pb_CMX_PUBMEET_RegularMODE
+{
+Pb_CMX_PUBMEET_REGUMODE_EVERYDAY= 0;//每天
+Pb_CMX_PUBMEET_REGUMODE_WEEK=	  1;//按周
+Pb_CMX_PUBMEET_REGUMODE_MONTH=	  2;//按月
+}
+
+/* json用Compact（紧凑/压缩）风格减少存储空间
+{
+"regularenable":0,//是否启用 =1启用，=0不启用
+"lastyday":130,//记录最近一次创建的年日struct tm.tm_year
+//指定次数的停止时间的计算方法每天则是+24*60*60,按周+7*24*60*60，按月则是+30*24*60*60
+"stoptime":"456789233",//UTC秒，截止日期 为空或者0表示不限制 
+"mode":0,//0=每天，1=按周，2=按月  Pb_CMX_PUBMEET_RegularMODE
+"days"[1,5],//代表一周、一月的第几天1=周一|某月的1号
+"before":"1800"//提前多少秒创建
+}
+*/
+
+//typ=COMPLEX_PUBLIC_TYP_FILE
+enum Pb_CMX_PUBFILE_DATAID
+{
+Pb_CMX_PUBFILE_DATAID_ZERO=0;
+Pb_CMX_PUBFILE_DATAID_BASE= 1; //文件的基本信息
 }
 /*
 {

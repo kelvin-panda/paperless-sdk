@@ -93,6 +93,51 @@ SdkConfig.logEnable = true
 
 > 关闭它**不影响任何功能**，只是不再打印上述日志；需要排查回调/权限问题时再打开。
 
+### 2.5.30
+#### 协议更新
+   - 同步最新 `sdk/protobuf`、生成的 Java protobuf 类、`ProtocalData.h` /
+     `meetinterface_type.h`，并更新接口对照表 xlsx
+   - 新增会议类型 `Pb_MeetType`（一般、机密、党委会、常委会、董事会、专委会、财审会、
+     政务、法务、企业、学校、机构、自由，以及自动结束/保密/自动开始标志）；
+     `secrecy` 字段语义调整为会议类型
+   - 新增语音转写控制码 `Pb_Recognition_oper`，文本广播 JSON 模式扩展到
+     `Pb_ResShowMode_file` / `notify` / `recogn` / `notifynewvote` / `closeVote` / `skipnewvote`
+   - 签到新增 `Pb_meet_signin_ask`（请假）、`Pb_meet_signin_late`（迟到）、
+     `Pb_meet_signin_complex`（复合签到），新增 `pbui_Type_ComplexSignInHdrInfo` 及
+     `cmplexdata` 字段
+   - 上传新增 `userdata`、`md5` 参数；投票新增 `Pb_MEET_AVOTEBASE_FLAG_BIGPER`，
+     补充批量发起/结束投票说明；公共自定义数据新增会议、文件类型
+#### 常用参会人分组（多层级）
+   原有单层分组接口保留，新增多层级分组树协议：
+   - 新类型
+     - `Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE`（85）：常用人员分组树
+     - `Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE`（86）：参会人员分组树
+   - 新消息
+     - `pbui_Item_PeopleGroupTreeNode` / `pbui_Type_PeopleGroupTree`
+     - `pbui_Item_MemberGroupTreeNode` / `pbui_Type_MemberGroupTree`
+     - 节点字段：`id`、`parentid`（0 表示根）、`flags`、`name`、`ext`（UTF-8 JSON）
+     - 树字段：`meetingid`、`repeated item`
+   - 操作方法：`add` / `del` / `modify` / `query`
+     - `query` 请求传 `meetingid`：常用人员分组为 0，参会人员分组传当前会议 ID
+     - 新增/修改/删除传 `item` 列表；删除时可带 `GROUP_NODE_FLAG_DEL_SUBTREE` 删除整棵子树
+   - 节点 flags
+     | 常量 | 值 | 说明 |
+     | --- | --- | --- |
+     | `GROUP_NODE_FLAG_KEEP_NAME` | `0x1` | 修改时保留原名称 |
+     | `GROUP_NODE_FLAG_KEEP_EXT` | `0x2` | 修改时保留原扩展数据 |
+     | `GROUP_NODE_FLAG_KEEP_PARENT` | `0x4` | 修改时保留原父节点 |
+     | `GROUP_NODE_FLAG_DEL_SUBTREE` | `0x8` | 删除时同时删除所有子分组 |
+   - 底层结构（C++）
+     - `PD_GroupNode_V2`、`PD_GroupList_V2`、`PD_GroupTree_Query_V2`
+     - `STAGE_PeopleGroup2` / `STAGE_MemberGroup2`
+     - 通知类型：`groupofpeople2_change`（0x40）、`groupofmember2_change`（0x41）
+   - 名称最大 255 字节，扩展数据最大 8192 字节
+   > 本轮主要同步协议与生成的 protobuf 类型；调用方可使用 `Call.callMethod` +
+   > `InterfacePerson` / `InterfaceMember` 中的新消息进行查询和增删改。
+#### App Demo
+   - ONLYOFFICE 设置新增文档 key 输入，默认按
+     `会议ID-参会人ID-目录ID-文件ID-时间戳` 生成，支持手动修改和持久化
+
 ### 2.5.29
 #### 库更新
    - 新增底层 native 日志运行期开关，默认关闭

@@ -1,4 +1,4 @@
-﻿syntax = "proto3";
+syntax = "proto3";
 option java_package = "com.mogujie.tt.protobuf";
 option optimize_for = LITE_RUNTIME;
 
@@ -134,6 +134,8 @@ Pb_TYPE_MEET_INTERFACE_FILEACCESS= 81; //文件权限
 Pb_TYPE_MEET_INTERFACE_COMPLEXPUBLICUSERDEF =     82; // 复合全局自定义数据
 Pb_TYPE_MEET_INTERFACE_COMPLEXMEETUSERDEF=      83; // 复合会议自定义数据
 Pb_TYPE_MEET_INTERFACE_NEWSYSLOG=      84; // 新系统日志
+Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE=      85; //常用人员分组树(多层级)
+Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE=      86; //参会人员分组树(多层级)
 
 Pb_TYPE_MEET_INTERFACE_EXITENV=999; //退出释放资源
 Pb_TYPE_MEET_INTERFACE_WEBSESSIONID=  1000; //网页登陆验证（登陆Pb_METHOD_MEET_INTERFACE_LOGON，退出:Pb_METHOD_MEET_INTERFACE_EXIT,查询可用在线数量Pb_METHOD_MEET_INTERFACE_QUERY(协议头ret字段返回可用值，小于0表示错误值 ））
@@ -499,7 +501,7 @@ Pb_DEVICECONTORL_SWITCHHDMI2  = 	24;			//切换hdmi2
 Pb_DEVICECONTORL_ROTATESPEED=	25;			//翻转速度
 Pb_DEVICECONTORL_LIFTSPEED	=	26;			//升降速度
 Pb_DEVICECONTORL_RATATEANGLE=	27;			//翻转指定角度
-
+Pb_DEVICECONTORL_RESETSYSTEM=	28;			//重置系统所有数据，强制清空所有的数据
 }
 
 //operval1 升降控制类别标志
@@ -632,6 +634,9 @@ Pb_signin_idcard_finger=		0x09;	//类型--身份证+指纹识别签到
 Pb_signin_idcard_face=			0x10;	//类型--身份证+人脸识别签到
 Pb_signin_finger_face=			0x11;	//类型--指纹识别+人脸识别签到
 Pb_signin_idcard_finger_face=	0x12;	//类型--身份证+指纹识别+人脸识别签到
+Pb_meet_signin_ask=					0x13;	//请假
+Pb_meet_signin_late=				0x14;	//迟到
+Pb_meet_signin_complex=				0x15;	//复合签到--将类型放到数据里，数据里增加一个结构头PD_ComplexSignInHdrInfo
 }
 
 //查询会场属性信息

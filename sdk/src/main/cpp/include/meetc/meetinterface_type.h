@@ -200,6 +200,8 @@
 #define TYPE_MEET_INTERFACE_COMPLEXPUBLICUSERDEF      82 // 复合全局自定义数据
 #define TYPE_MEET_INTERFACE_COMPLEXMEETUSERDEF      83 // 复合会议自定义数据
 #define TYPE_MEET_INTERFACE_NEWSYSLOG      84 // 新系统日志
+#define TYPE_MEET_INTERFACE_PEOPLEGROUPTREE 85 //常用人员分组树(多层级)
+#define TYPE_MEET_INTERFACE_MEMBERGROUPTREE 86 //参会人员分组树(多层级)
 
 //注：这里所有的字符串都约定为utf8编码
 #define DEFAULT_SMALLNAME_MAXLEN   64 //默认短名称长度
@@ -2174,6 +2176,34 @@ typedef struct
 	Type_HeaderInfo hdr;
 	int32u			num;
 }Type_PeopleGroupDetailInfo, *pType_PeopleGroupDetailInfo;
+
+//常用人员/参会人员分组树(多层级)
+//method: add\del\modify\query
+//name/ext为变长数据，由库分配，用meetcore_free释放
+typedef struct
+{
+	int32u id;
+	int32u parentid;	//0表示根
+	int32u flags;		//GROUP_NODE_FLAG_*
+	char*  name;		//utf8
+	char*  ext;			//utf8 json
+}Item_GroupTreeNode, *pItem_GroupTreeNode;
+
+//method: add\del\modify\query
+typedef struct
+{
+	Type_HeaderInfo hdr;
+	int32u meetingid;	//人员分组为0
+	int32u num;
+}Type_GroupTree, *pType_GroupTree;
+
+//method: notify
+typedef struct
+{
+	Type_HeaderInfo hdr;
+	int32u opermethod;
+	int32u id;	//非0=单个节点id,0=批量变更(整树刷新)
+}Type_GroupTreeNotify, *pType_GroupTreeNotify;
 
 //常用人员分组人员
 //method: notify

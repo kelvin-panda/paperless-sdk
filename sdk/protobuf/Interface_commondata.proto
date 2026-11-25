@@ -2,42 +2,42 @@ syntax = "proto3";
 option java_package = "com.mogujie.tt.protobuf";
 option optimize_for = LITE_RUNTIME;
 
-//´íÎóÂë
+//é”™è¯¯ç 
 enum pbui_ComContainer_Call 
 {
-Pb_ERROR_MEET_INTERFACE_CALL=0;  //·¢ËÍ²éÑ¯²Ù×÷
-Pb_ERROR_MEET_INTERFACE_CALLBACK= 1;  //Í¨Öª»Øµ÷Êı¾İ
-Pb_ERROR_MEET_INTERFACE_CALLRETURN= 2;  //²éÑ¯·µ»ØµÄÊı¾İ
+Pb_ERROR_MEET_INTERFACE_CALL=0;  //å‘é€æŸ¥è¯¢æ“ä½œ
+Pb_ERROR_MEET_INTERFACE_CALLBACK= 1;  //é€šçŸ¥å›è°ƒæ•°æ®
+Pb_ERROR_MEET_INTERFACE_CALLRETURN= 2;  //æŸ¥è¯¢è¿”å›çš„æ•°æ®
 }
 
-//PHP----¡·C++
+//PHP----ã€‹C++
 message	pbui_ReqComContainer
 {
-	fixed32		type=1;//Êı¾İÀàĞÍ ²Î¼û Pb_Type
-	fixed32		method=2;//ÀàĞÍ¶ÔÓ¦µÄ²Ù×÷·½·¨ ²Î¼û Pb_Method
-	fixed32     call=3;//²Î¼û pbui_ComContainer_Call
+	fixed32		type=1;//æ•°æ®ç±»å‹ å‚è§ Pb_Type
+	fixed32		method=2;//ç±»å‹å¯¹åº”çš„æ“ä½œæ–¹æ³• å‚è§ Pb_Method
+	fixed32     call=3;//å‚è§ pbui_ComContainer_Call
 	
-	//±êÊ¶PHPºóÌ¨²Ù×÷Ê¹ÓÃ
-	fixed32     meetingid=4;//»áÒéID ¸ÃÖµÎª0²»Ö´ĞĞĞŞ¸ÄÏÂÃæµÄÊı¾İ
-	fixed32     roomid=5;//»áÒéID¹ØÁªµÄ»á³¡ID
-	fixed32     role=6;////ÓÃ»§Éí·İ ²Î¼ûInterface_Macro.proto Pb_MeetFaceStatus
-	fixed32     userid=7;//Èç¹ûÊÇ²Î»áÈËÔ±Ôò»á²Î»áÈËÔ±ID,Èç¹ûÊÇ¹ÜÀíÔ±ÔòÎª¹ÜÀíÔ±ID
-	bytes       username=8;//Èç¹ûÊÇ²Î»áÈËÔ±Ôò»á²Î»áÈËÔ±Ãû³Æ,Èç¹ûÊÇ¹ÜÀíÔ±ÔòÎª¹ÜÀíÔ±Ãû³Æ
+	//æ ‡è¯†PHPåå°æ“ä½œä½¿ç”¨
+	fixed32     meetingid=4;//ä¼šè®®ID è¯¥å€¼ä¸º0ä¸æ‰§è¡Œä¿®æ”¹ä¸‹é¢çš„æ•°æ®
+	fixed32     roomid=5;//ä¼šè®®IDå…³è”çš„ä¼šåœºID
+	fixed32     role=6;////ç”¨æˆ·èº«ä»½ å‚è§Interface_Macro.proto Pb_MeetFaceStatus
+	fixed32     userid=7;//å¦‚æœæ˜¯å‚ä¼šäººå‘˜åˆ™ä¼šå‚ä¼šäººå‘˜ID,å¦‚æœæ˜¯ç®¡ç†å‘˜åˆ™ä¸ºç®¡ç†å‘˜ID
+	bytes       username=8;//å¦‚æœæ˜¯å‚ä¼šäººå‘˜åˆ™ä¼šå‚ä¼šäººå‘˜åç§°,å¦‚æœæ˜¯ç®¡ç†å‘˜åˆ™ä¸ºç®¡ç†å‘˜åç§°
 	
-	bytes       sessionid=9;//»á»°ID phpºóÌ¨Ê¹ÓÃ
-	fixed32		retcode=10;//·µ»ØµÄÖµ£¬Èç¹û´íÎó±£´æ´íÎóÂë ²Î¼û Pb_Error
-	bytes       data=11;//¶ÔÓ¦µÄÊı¾İ£¬Èç¹û´æÔÚÊı¾İ£¬Ôò°´ÕÕ type¡¢method½âÎö¸ÃÊı¾İ
+	bytes       sessionid=9;//ä¼šè¯ID phpåå°ä½¿ç”¨
+	fixed32		retcode=10;//è¿”å›çš„å€¼ï¼Œå¦‚æœé”™è¯¯ä¿å­˜é”™è¯¯ç  å‚è§ Pb_Error
+	bytes       data=11;//å¯¹åº”çš„æ•°æ®ï¼Œå¦‚æœå­˜åœ¨æ•°æ®ï¼Œåˆ™æŒ‰ç…§ typeã€methodè§£æè¯¥æ•°æ®
 }
 
 
 //C++ --->PHP
 message	pbui_ComContainer
 {
-	fixed32		type=1;//Êı¾İÀàĞÍ ²Î¼û Pb_Type
-	fixed32		method=2;//ÀàĞÍ¶ÔÓ¦µÄ²Ù×÷·½·¨ ²Î¼û Pb_Method
-	fixed32     call=3;//²Î¼û pbui_ComContainer_Call
-	fixed32     meetingid=4;//»áÒéID£¬dataÊı¾İ¶ÔÓ¦µÄ»áÒéID
-	bytes       sessionid=5;//»á»°ID phpºóÌ¨Ê¹ÓÃ
-	fixed32		retcode=6;//·µ»ØµÄÖµ£¬Èç¹û´íÎó±£´æ´íÎóÂë ²Î¼û Pb_Error
-	bytes       data=7;//¶ÔÓ¦µÄÊı¾İ£¬Èç¹û´æÔÚÊı¾İ£¬Ôò°´ÕÕ type¡¢method½âÎö¸ÃÊı¾İ
+	fixed32		type=1;//æ•°æ®ç±»å‹ å‚è§ Pb_Type
+	fixed32		method=2;//ç±»å‹å¯¹åº”çš„æ“ä½œæ–¹æ³• å‚è§ Pb_Method
+	fixed32     call=3;//å‚è§ pbui_ComContainer_Call
+	fixed32     meetingid=4;//ä¼šè®®IDï¼Œdataæ•°æ®å¯¹åº”çš„ä¼šè®®ID
+	bytes       sessionid=5;//ä¼šè¯ID phpåå°ä½¿ç”¨
+	fixed32		retcode=6;//è¿”å›çš„å€¼ï¼Œå¦‚æœé”™è¯¯ä¿å­˜é”™è¯¯ç  å‚è§ Pb_Error
+	bytes       data=7;//å¯¹åº”çš„æ•°æ®ï¼Œå¦‚æœå­˜åœ¨æ•°æ®ï¼Œåˆ™æŒ‰ç…§ typeã€methodè§£æè¯¥æ•°æ®
 }

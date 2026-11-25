@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.kelvin-panda:paperless-sdk:2.5.29")
+    implementation("com.github.kelvin-panda:paperless-sdk:2.5.30")
 }
 ```
 
@@ -63,7 +63,9 @@ object Jni :BaseJni(){
 
 首页点击「ONLYOFFICE 编辑器」进入 WebView 编辑器：
 
-- 可配置 DocumentServer 地址、JWT 密钥、文档 URL、文件类型、编辑模式、回调地址和用户名
+- 可配置 DocumentServer 地址、JWT 密钥、文档 key、文档 URL、文件类型、编辑模式、回调地址和用户名
+- 文档 key 默认按 `会议ID-参会人ID-目录ID-文件ID-时间戳` 生成，也可手动输入；
+  同一文档多人协作时需使用相同 key
 - 支持 healthcheck / api.js 连通性检测、查看/编辑、文档状态提示、错误诊断和「下载副本」
 - 默认本机联调配置：`http://10.248.6.98:8080`、JWT `secret`、
   示例文档 `http://172.17.0.1:8899/sample.docx`

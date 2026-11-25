@@ -10320,6 +10320,1070 @@ public final class InterfaceMember {
     }
   }
 
+  public interface pbui_Item_MemberGroupTreeNodeOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:pbui_Item_MemberGroupTreeNode)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>optional fixed32 id = 1;</code>
+     */
+    int getId();
+
+    /**
+     * <code>optional fixed32 parentid = 2;</code>
+     */
+    int getParentid();
+
+    /**
+     * <code>optional fixed32 flags = 3;</code>
+     */
+    int getFlags();
+
+    /**
+     * <code>optional bytes name = 4;</code>
+     */
+    com.google.protobuf.ByteString getName();
+
+    /**
+     * <code>optional bytes ext = 5;</code>
+     */
+    com.google.protobuf.ByteString getExt();
+  }
+  /**
+   * <pre>
+   *参会人员分组树(多层级)
+   *call return
+   *type:Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE
+   *method: add&#92;del&#92;modify&#92;query
+   * </pre>
+   *
+   * Protobuf type {@code pbui_Item_MemberGroupTreeNode}
+   */
+  public  static final class pbui_Item_MemberGroupTreeNode extends
+      com.google.protobuf.GeneratedMessageLite<
+          pbui_Item_MemberGroupTreeNode, pbui_Item_MemberGroupTreeNode.Builder> implements
+      // @@protoc_insertion_point(message_implements:pbui_Item_MemberGroupTreeNode)
+      pbui_Item_MemberGroupTreeNodeOrBuilder {
+    private pbui_Item_MemberGroupTreeNode() {
+      name_ = com.google.protobuf.ByteString.EMPTY;
+      ext_ = com.google.protobuf.ByteString.EMPTY;
+    }
+    public static final int ID_FIELD_NUMBER = 1;
+    private int id_;
+    /**
+     * <code>optional fixed32 id = 1;</code>
+     */
+    public int getId() {
+      return id_;
+    }
+    /**
+     * <code>optional fixed32 id = 1;</code>
+     */
+    private void setId(int value) {
+      
+      id_ = value;
+    }
+    /**
+     * <code>optional fixed32 id = 1;</code>
+     */
+    private void clearId() {
+      
+      id_ = 0;
+    }
+
+    public static final int PARENTID_FIELD_NUMBER = 2;
+    private int parentid_;
+    /**
+     * <code>optional fixed32 parentid = 2;</code>
+     */
+    public int getParentid() {
+      return parentid_;
+    }
+    /**
+     * <code>optional fixed32 parentid = 2;</code>
+     */
+    private void setParentid(int value) {
+      
+      parentid_ = value;
+    }
+    /**
+     * <code>optional fixed32 parentid = 2;</code>
+     */
+    private void clearParentid() {
+      
+      parentid_ = 0;
+    }
+
+    public static final int FLAGS_FIELD_NUMBER = 3;
+    private int flags_;
+    /**
+     * <code>optional fixed32 flags = 3;</code>
+     */
+    public int getFlags() {
+      return flags_;
+    }
+    /**
+     * <code>optional fixed32 flags = 3;</code>
+     */
+    private void setFlags(int value) {
+      
+      flags_ = value;
+    }
+    /**
+     * <code>optional fixed32 flags = 3;</code>
+     */
+    private void clearFlags() {
+      
+      flags_ = 0;
+    }
+
+    public static final int NAME_FIELD_NUMBER = 4;
+    private com.google.protobuf.ByteString name_;
+    /**
+     * <code>optional bytes name = 4;</code>
+     */
+    public com.google.protobuf.ByteString getName() {
+      return name_;
+    }
+    /**
+     * <code>optional bytes name = 4;</code>
+     */
+    private void setName(com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      name_ = value;
+    }
+    /**
+     * <code>optional bytes name = 4;</code>
+     */
+    private void clearName() {
+      
+      name_ = getDefaultInstance().getName();
+    }
+
+    public static final int EXT_FIELD_NUMBER = 5;
+    private com.google.protobuf.ByteString ext_;
+    /**
+     * <code>optional bytes ext = 5;</code>
+     */
+    public com.google.protobuf.ByteString getExt() {
+      return ext_;
+    }
+    /**
+     * <code>optional bytes ext = 5;</code>
+     */
+    private void setExt(com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      ext_ = value;
+    }
+    /**
+     * <code>optional bytes ext = 5;</code>
+     */
+    private void clearExt() {
+      
+      ext_ = getDefaultInstance().getExt();
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (id_ != 0) {
+        output.writeFixed32(1, id_);
+      }
+      if (parentid_ != 0) {
+        output.writeFixed32(2, parentid_);
+      }
+      if (flags_ != 0) {
+        output.writeFixed32(3, flags_);
+      }
+      if (!name_.isEmpty()) {
+        output.writeBytes(4, name_);
+      }
+      if (!ext_.isEmpty()) {
+        output.writeBytes(5, ext_);
+      }
+    }
+
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (id_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFixed32Size(1, id_);
+      }
+      if (parentid_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFixed32Size(2, parentid_);
+      }
+      if (flags_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFixed32Size(3, flags_);
+      }
+      if (!name_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, name_);
+      }
+      if (!ext_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, ext_);
+      }
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    /**
+     * <pre>
+     *参会人员分组树(多层级)
+     *call return
+     *type:Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE
+     *method: add&#92;del&#92;modify&#92;query
+     * </pre>
+     *
+     * Protobuf type {@code pbui_Item_MemberGroupTreeNode}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode, Builder> implements
+        // @@protoc_insertion_point(builder_implements:pbui_Item_MemberGroupTreeNode)
+        com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNodeOrBuilder {
+      // Construct using com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>optional fixed32 id = 1;</code>
+       */
+      public int getId() {
+        return instance.getId();
+      }
+      /**
+       * <code>optional fixed32 id = 1;</code>
+       */
+      public Builder setId(int value) {
+        copyOnWrite();
+        instance.setId(value);
+        return this;
+      }
+      /**
+       * <code>optional fixed32 id = 1;</code>
+       */
+      public Builder clearId() {
+        copyOnWrite();
+        instance.clearId();
+        return this;
+      }
+
+      /**
+       * <code>optional fixed32 parentid = 2;</code>
+       */
+      public int getParentid() {
+        return instance.getParentid();
+      }
+      /**
+       * <code>optional fixed32 parentid = 2;</code>
+       */
+      public Builder setParentid(int value) {
+        copyOnWrite();
+        instance.setParentid(value);
+        return this;
+      }
+      /**
+       * <code>optional fixed32 parentid = 2;</code>
+       */
+      public Builder clearParentid() {
+        copyOnWrite();
+        instance.clearParentid();
+        return this;
+      }
+
+      /**
+       * <code>optional fixed32 flags = 3;</code>
+       */
+      public int getFlags() {
+        return instance.getFlags();
+      }
+      /**
+       * <code>optional fixed32 flags = 3;</code>
+       */
+      public Builder setFlags(int value) {
+        copyOnWrite();
+        instance.setFlags(value);
+        return this;
+      }
+      /**
+       * <code>optional fixed32 flags = 3;</code>
+       */
+      public Builder clearFlags() {
+        copyOnWrite();
+        instance.clearFlags();
+        return this;
+      }
+
+      /**
+       * <code>optional bytes name = 4;</code>
+       */
+      public com.google.protobuf.ByteString getName() {
+        return instance.getName();
+      }
+      /**
+       * <code>optional bytes name = 4;</code>
+       */
+      public Builder setName(com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setName(value);
+        return this;
+      }
+      /**
+       * <code>optional bytes name = 4;</code>
+       */
+      public Builder clearName() {
+        copyOnWrite();
+        instance.clearName();
+        return this;
+      }
+
+      /**
+       * <code>optional bytes ext = 5;</code>
+       */
+      public com.google.protobuf.ByteString getExt() {
+        return instance.getExt();
+      }
+      /**
+       * <code>optional bytes ext = 5;</code>
+       */
+      public Builder setExt(com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setExt(value);
+        return this;
+      }
+      /**
+       * <code>optional bytes ext = 5;</code>
+       */
+      public Builder clearExt() {
+        copyOnWrite();
+        instance.clearExt();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:pbui_Item_MemberGroupTreeNode)
+    }
+    protected final Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        Object arg0, Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode();
+        }
+        case IS_INITIALIZED: {
+          return DEFAULT_INSTANCE;
+        }
+        case MAKE_IMMUTABLE: {
+          return null;
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case VISIT: {
+          Visitor visitor = (Visitor) arg0;
+          com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode other = (com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode) arg1;
+          id_ = visitor.visitInt(id_ != 0, id_,
+              other.id_ != 0, other.id_);
+          parentid_ = visitor.visitInt(parentid_ != 0, parentid_,
+              other.parentid_ != 0, other.parentid_);
+          flags_ = visitor.visitInt(flags_ != 0, flags_,
+              other.flags_ != 0, other.flags_);
+          name_ = visitor.visitByteString(name_ != com.google.protobuf.ByteString.EMPTY, name_,
+              other.name_ != com.google.protobuf.ByteString.EMPTY, other.name_);
+          ext_ = visitor.visitByteString(ext_ != com.google.protobuf.ByteString.EMPTY, ext_,
+              other.ext_ != com.google.protobuf.ByteString.EMPTY, other.ext_);
+          if (visitor == com.google.protobuf.GeneratedMessageLite.MergeFromVisitor
+              .INSTANCE) {
+          }
+          return this;
+        }
+        case MERGE_FROM_STREAM: {
+          com.google.protobuf.CodedInputStream input =
+              (com.google.protobuf.CodedInputStream) arg0;
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry =
+              (com.google.protobuf.ExtensionRegistryLite) arg1;
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                default: {
+                  if (!input.skipField(tag)) {
+                    done = true;
+                  }
+                  break;
+                }
+                case 13: {
+
+                  id_ = input.readFixed32();
+                  break;
+                }
+                case 21: {
+
+                  parentid_ = input.readFixed32();
+                  break;
+                }
+                case 29: {
+
+                  flags_ = input.readFixed32();
+                  break;
+                }
+                case 34: {
+
+                  name_ = input.readBytes();
+                  break;
+                }
+                case 42: {
+
+                  ext_ = input.readBytes();
+                  break;
+                }
+              }
+            }
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw new RuntimeException(e.setUnfinishedMessage(this));
+          } catch (java.io.IOException e) {
+            throw new RuntimeException(
+                new com.google.protobuf.InvalidProtocolBufferException(
+                    e.getMessage()).setUnfinishedMessage(this));
+          } finally {
+          }
+        }
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          if (PARSER == null) {    synchronized (com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.class) {
+              if (PARSER == null) {
+                PARSER = new DefaultInstanceBasedParser(DEFAULT_INSTANCE);
+              }
+            }
+          }
+          return PARSER;
+        }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:pbui_Item_MemberGroupTreeNode)
+    private static final com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new pbui_Item_MemberGroupTreeNode();
+      DEFAULT_INSTANCE.makeImmutable();
+    }
+
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<pbui_Item_MemberGroupTreeNode> PARSER;
+
+    public static com.google.protobuf.Parser<pbui_Item_MemberGroupTreeNode> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface pbui_Type_MemberGroupTreeOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:pbui_Type_MemberGroupTree)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>optional fixed32 meetingid = 1;</code>
+     */
+    int getMeetingid();
+
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    java.util.List<com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode> 
+        getItemList();
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode getItem(int index);
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    int getItemCount();
+  }
+  /**
+   * Protobuf type {@code pbui_Type_MemberGroupTree}
+   */
+  public  static final class pbui_Type_MemberGroupTree extends
+      com.google.protobuf.GeneratedMessageLite<
+          pbui_Type_MemberGroupTree, pbui_Type_MemberGroupTree.Builder> implements
+      // @@protoc_insertion_point(message_implements:pbui_Type_MemberGroupTree)
+      pbui_Type_MemberGroupTreeOrBuilder {
+    private pbui_Type_MemberGroupTree() {
+      item_ = emptyProtobufList();
+    }
+    private int bitField0_;
+    public static final int MEETINGID_FIELD_NUMBER = 1;
+    private int meetingid_;
+    /**
+     * <code>optional fixed32 meetingid = 1;</code>
+     */
+    public int getMeetingid() {
+      return meetingid_;
+    }
+    /**
+     * <code>optional fixed32 meetingid = 1;</code>
+     */
+    private void setMeetingid(int value) {
+      
+      meetingid_ = value;
+    }
+    /**
+     * <code>optional fixed32 meetingid = 1;</code>
+     */
+    private void clearMeetingid() {
+      
+      meetingid_ = 0;
+    }
+
+    public static final int ITEM_FIELD_NUMBER = 2;
+    private com.google.protobuf.Internal.ProtobufList<com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode> item_;
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    public java.util.List<com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode> getItemList() {
+      return item_;
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    public java.util.List<? extends com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNodeOrBuilder> 
+        getItemOrBuilderList() {
+      return item_;
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    public int getItemCount() {
+      return item_.size();
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    public com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode getItem(int index) {
+      return item_.get(index);
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    public com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNodeOrBuilder getItemOrBuilder(
+        int index) {
+      return item_.get(index);
+    }
+    private void ensureItemIsMutable() {
+      if (!item_.isModifiable()) {
+        item_ =
+            com.google.protobuf.GeneratedMessageLite.mutableCopy(item_);
+       }
+    }
+
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void setItem(
+        int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureItemIsMutable();
+      item_.set(index, value);
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void setItem(
+        int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.Builder builderForValue) {
+      ensureItemIsMutable();
+      item_.set(index, builderForValue.build());
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void addItem(com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureItemIsMutable();
+      item_.add(value);
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void addItem(
+        int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureItemIsMutable();
+      item_.add(index, value);
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void addItem(
+        com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.Builder builderForValue) {
+      ensureItemIsMutable();
+      item_.add(builderForValue.build());
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void addItem(
+        int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.Builder builderForValue) {
+      ensureItemIsMutable();
+      item_.add(index, builderForValue.build());
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void addAllItem(
+        java.lang.Iterable<? extends com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode> values) {
+      ensureItemIsMutable();
+      com.google.protobuf.AbstractMessageLite.addAll(
+          values, item_);
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void clearItem() {
+      item_ = emptyProtobufList();
+    }
+    /**
+     * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+     */
+    private void removeItem(int index) {
+      ensureItemIsMutable();
+      item_.remove(index);
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (meetingid_ != 0) {
+        output.writeFixed32(1, meetingid_);
+      }
+      for (int i = 0; i < item_.size(); i++) {
+        output.writeMessage(2, item_.get(i));
+      }
+    }
+
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (meetingid_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFixed32Size(1, meetingid_);
+      }
+      for (int i = 0; i < item_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, item_.get(i));
+      }
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    /**
+     * Protobuf type {@code pbui_Type_MemberGroupTree}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree, Builder> implements
+        // @@protoc_insertion_point(builder_implements:pbui_Type_MemberGroupTree)
+        com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTreeOrBuilder {
+      // Construct using com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>optional fixed32 meetingid = 1;</code>
+       */
+      public int getMeetingid() {
+        return instance.getMeetingid();
+      }
+      /**
+       * <code>optional fixed32 meetingid = 1;</code>
+       */
+      public Builder setMeetingid(int value) {
+        copyOnWrite();
+        instance.setMeetingid(value);
+        return this;
+      }
+      /**
+       * <code>optional fixed32 meetingid = 1;</code>
+       */
+      public Builder clearMeetingid() {
+        copyOnWrite();
+        instance.clearMeetingid();
+        return this;
+      }
+
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public java.util.List<com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode> getItemList() {
+        return java.util.Collections.unmodifiableList(
+            instance.getItemList());
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public int getItemCount() {
+        return instance.getItemCount();
+      }/**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode getItem(int index) {
+        return instance.getItem(index);
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder setItem(
+          int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode value) {
+        copyOnWrite();
+        instance.setItem(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder setItem(
+          int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.Builder builderForValue) {
+        copyOnWrite();
+        instance.setItem(index, builderForValue);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder addItem(com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode value) {
+        copyOnWrite();
+        instance.addItem(value);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder addItem(
+          int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode value) {
+        copyOnWrite();
+        instance.addItem(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder addItem(
+          com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.Builder builderForValue) {
+        copyOnWrite();
+        instance.addItem(builderForValue);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder addItem(
+          int index, com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.Builder builderForValue) {
+        copyOnWrite();
+        instance.addItem(index, builderForValue);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder addAllItem(
+          java.lang.Iterable<? extends com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode> values) {
+        copyOnWrite();
+        instance.addAllItem(values);
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder clearItem() {
+        copyOnWrite();
+        instance.clearItem();
+        return this;
+      }
+      /**
+       * <code>repeated .pbui_Item_MemberGroupTreeNode item = 2;</code>
+       */
+      public Builder removeItem(int index) {
+        copyOnWrite();
+        instance.removeItem(index);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:pbui_Type_MemberGroupTree)
+    }
+    protected final Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        Object arg0, Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree();
+        }
+        case IS_INITIALIZED: {
+          return DEFAULT_INSTANCE;
+        }
+        case MAKE_IMMUTABLE: {
+          item_.makeImmutable();
+          return null;
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case VISIT: {
+          Visitor visitor = (Visitor) arg0;
+          com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree other = (com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree) arg1;
+          meetingid_ = visitor.visitInt(meetingid_ != 0, meetingid_,
+              other.meetingid_ != 0, other.meetingid_);
+          item_= visitor.visitList(item_, other.item_);
+          if (visitor == com.google.protobuf.GeneratedMessageLite.MergeFromVisitor
+              .INSTANCE) {
+            bitField0_ |= other.bitField0_;
+          }
+          return this;
+        }
+        case MERGE_FROM_STREAM: {
+          com.google.protobuf.CodedInputStream input =
+              (com.google.protobuf.CodedInputStream) arg0;
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry =
+              (com.google.protobuf.ExtensionRegistryLite) arg1;
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                default: {
+                  if (!input.skipField(tag)) {
+                    done = true;
+                  }
+                  break;
+                }
+                case 13: {
+
+                  meetingid_ = input.readFixed32();
+                  break;
+                }
+                case 18: {
+                  if (!item_.isModifiable()) {
+                    item_ =
+                        com.google.protobuf.GeneratedMessageLite.mutableCopy(item_);
+                  }
+                  item_.add(
+                      input.readMessage(com.mogujie.tt.protobuf.InterfaceMember.pbui_Item_MemberGroupTreeNode.parser(), extensionRegistry));
+                  break;
+                }
+              }
+            }
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw new RuntimeException(e.setUnfinishedMessage(this));
+          } catch (java.io.IOException e) {
+            throw new RuntimeException(
+                new com.google.protobuf.InvalidProtocolBufferException(
+                    e.getMessage()).setUnfinishedMessage(this));
+          } finally {
+          }
+        }
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          if (PARSER == null) {    synchronized (com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree.class) {
+              if (PARSER == null) {
+                PARSER = new DefaultInstanceBasedParser(DEFAULT_INSTANCE);
+              }
+            }
+          }
+          return PARSER;
+        }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:pbui_Type_MemberGroupTree)
+    private static final com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new pbui_Type_MemberGroupTree();
+      DEFAULT_INSTANCE.makeImmutable();
+    }
+
+    public static com.mogujie.tt.protobuf.InterfaceMember.pbui_Type_MemberGroupTree getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<pbui_Type_MemberGroupTree> PARSER;
+
+    public static com.google.protobuf.Parser<pbui_Type_MemberGroupTree> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
 
   static {
   }

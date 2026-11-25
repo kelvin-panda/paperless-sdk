@@ -264,3 +264,21 @@ message pbui_Type_MemberInGroupDetailInfo
 	fixed32			groupid=1;
 	repeated fixed32 memberid=2;
 }
+//参会人员分组树(多层级)
+//call return
+//type:Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE
+//method: add\del\modify\query
+message pbui_Item_MemberGroupTreeNode
+{
+	fixed32 id=1;
+	fixed32 parentid=2;
+	fixed32 flags=3;
+	bytes   name=4;
+	bytes   ext=5;
+}
+
+message pbui_Type_MemberGroupTree
+{
+	fixed32 meetingid=1;
+	repeated pbui_Item_MemberGroupTreeNode item=2;
+}

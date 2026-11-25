@@ -1383,6 +1383,22 @@ public final class InterfaceMacro {
     Pb_TYPE_MEET_INTERFACE_NEWSYSLOG(84),
     /**
      * <pre>
+     *常用人员分组树(多层级)
+     * </pre>
+     *
+     * <code>Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE = 85;</code>
+     */
+    Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE(85),
+    /**
+     * <pre>
+     *参会人员分组树(多层级)
+     * </pre>
+     *
+     * <code>Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE = 86;</code>
+     */
+    Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE(86),
+    /**
+     * <pre>
      *退出释放资源
      * </pre>
      *
@@ -2082,6 +2098,22 @@ public final class InterfaceMacro {
     public static final int Pb_TYPE_MEET_INTERFACE_NEWSYSLOG_VALUE = 84;
     /**
      * <pre>
+     *常用人员分组树(多层级)
+     * </pre>
+     *
+     * <code>Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE = 85;</code>
+     */
+    public static final int Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE_VALUE = 85;
+    /**
+     * <pre>
+     *参会人员分组树(多层级)
+     * </pre>
+     *
+     * <code>Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE = 86;</code>
+     */
+    public static final int Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE_VALUE = 86;
+    /**
+     * <pre>
      *退出释放资源
      * </pre>
      *
@@ -2197,6 +2229,8 @@ public final class InterfaceMacro {
         case 82: return Pb_TYPE_MEET_INTERFACE_COMPLEXPUBLICUSERDEF;
         case 83: return Pb_TYPE_MEET_INTERFACE_COMPLEXMEETUSERDEF;
         case 84: return Pb_TYPE_MEET_INTERFACE_NEWSYSLOG;
+        case 85: return Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE;
+        case 86: return Pb_TYPE_MEET_INTERFACE_MEMBERGROUPTREE;
         case 999: return Pb_TYPE_MEET_INTERFACE_EXITENV;
         case 1000: return Pb_TYPE_MEET_INTERFACE_WEBSESSIONID;
         default: return null;

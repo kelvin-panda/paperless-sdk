@@ -1,0 +1,124 @@
+syntax = "proto3";
+option java_package = "com.mogujie.tt.protobuf";
+option optimize_for = LITE_RUNTIME;
+
+import "Interface_Macro.proto";
+
+//常用人员
+message pbui_Item_PersonDetailInfo
+{
+	fixed32 personid=1;
+	bytes   name=2;
+	bytes   company=3;
+	bytes   job=4;
+	bytes   comment=5;
+	bytes   phone=6;
+	bytes   email=7;
+	bytes   password=8;
+}
+
+//常用人员
+//call return
+//type:Pb_TYPE_MEET_INTERFACE_PEOPLE
+//method: add\del\modify\query
+message pbui_Type_PersonDetailInfo
+{
+	repeated pbui_Item_PersonDetailInfo item=1;
+}
+
+enum Pb_PEOPLEIMPORTFLAG 
+{
+Pb_MEET_IMPORT_PEOPLE_FLAG_ZERO=0;
+Pb_MEET_IMPORT_PEOPLE_FLAG_DELALL= 0x00000001; //导入前删除人员
+}
+
+//导入常用人员
+//TYPE_MEET_INTERFACE_PEOPLE
+//method:SUBMIT
+message pbui_Type_ImportPeople
+{
+	fixed32 groupid=1;//如果导入全部=0，指定组写入即可
+	fixed32 flag=2;//Pb_PEOPLEIMPORTFLAG MEET_IMPORT_PEOPLE_FLAG_DELALL
+	bytes   json=3;
+	/*
+	{
+	"data":  //
+	[
+	{
+	"name::"陈工",
+	"company":"xx",
+	"job":"xx",
+	"phone":"123456",
+	"email":"",
+	"comment":"",
+	"password":"123456",
+	"peopleid":"",
+	}
+	]
+	}
+	*/
+
+}
+
+//批量操作
+//call 
+//TYPE_MEET_INTERFACE_PEOPLE
+//method: delall
+message pbui_Type_MutilOperPerson
+{
+	repeated fixed32 peopleid=1;
+}
+
+//常用人员分组
+message pbui_Item_PeopleGroupDetailInfo
+{
+	fixed32 groupid=1;
+	bytes   name=2;
+}
+
+//常用人员分组
+//call return
+//type:Pb_TYPE_MEET_INTERFACE_PEOPLEGROUP
+//method: add\del\modify\query
+message pbui_Type_PeopleGroupDetailInfo
+{
+	repeated pbui_Item_PeopleGroupDetailInfo item=1;
+}
+
+//常用人员分组人员
+//call callreturn
+//type:Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPITEM
+//method: save\query\move\del
+message pbui_Type_PeopleInGroupDetailInfo
+{
+	fixed32			groupid=1;
+	repeated fixed32			memberid=2;
+}
+
+//添加常用人员分组人员
+//call
+//type:Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPITEM
+//method: add
+message pbui_Type_AddPeopleToGroup
+{
+	fixed32			groupid=1;
+	repeated pbui_Item_PersonDetailInfo item=2;
+}
+//常用人员分组树(多层级)
+//call return
+//type:Pb_TYPE_MEET_INTERFACE_PEOPLEGROUPTREE
+//method: add\del\modify\query
+message pbui_Item_PeopleGroupTreeNode
+{
+	fixed32 id=1;
+	fixed32 parentid=2;
+	fixed32 flags=3;
+	bytes   name=4;
+	bytes   ext=5;
+}
+
+message pbui_Type_PeopleGroupTree
+{
+	fixed32 meetingid=1;
+	repeated pbui_Item_PeopleGroupTreeNode item=2;
+}

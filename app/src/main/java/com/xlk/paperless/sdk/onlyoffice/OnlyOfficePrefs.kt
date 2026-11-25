@@ -77,6 +77,8 @@ class OnlyOfficePrefs(context: Context) {
     val hasServer: Boolean
         get() = serverUrl.isNotBlank()
 
+
+
     fun load(): OnlyOfficeSettings = OnlyOfficeSettings(
         serverUrl = serverUrl,
         jwtSecret = jwtSecret,
@@ -99,6 +101,7 @@ class OnlyOfficePrefs(context: Context) {
         edit = settings.edit
         download = settings.download
         printEnabled = settings.print
+        key = settings.key
         callbackBase = settings.callbackBase
     }
 
@@ -111,7 +114,12 @@ class OnlyOfficePrefs(context: Context) {
         edit = false
         download = false
         printEnabled = false
+        key = ""
         callbackBase = ""
+    }
+
+    override fun toString(): String {
+        return "OnlyOfficePrefs(prefs=$prefs, serverUrl='$serverUrl', jwtSecret='$jwtSecret', userName='$userName', fileUrl='$fileUrl', fileType='$fileType', edit=$edit, download=$download, printEnabled=$printEnabled, key='$key', callbackBase='$callbackBase', hasServer=$hasServer)"
     }
 
     companion object {

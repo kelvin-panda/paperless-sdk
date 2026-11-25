@@ -194,6 +194,7 @@ Pb_MEET_AVOTEBASE_FLAG_SIGNPNG=		0x0000010; //表示提交时需要签名
 Pb_MEET_AVOTEBASE_FLAG_PSW=			0x0000020; //表示提交时需要参会人密码认证
 Pb_MEET_AVOTEBASE_FLAG_RAND=		0x0000040; //表示投票发起选项随机显示
 Pb_MEET_AVOTEBASE_FLAG_LAST=		0x0000080; //表示投票末位表决
+Pb_MEET_AVOTEBASE_FLAG_BIGPER=		0x0000100; //表示投票通过按照大于per，默认是大于等于per
 }
 
 enum Pb_AVotingFlag 
@@ -243,6 +244,29 @@ message pbui_Type_MeetStartNewVoteInfo
 	repeated fixed32 members=4;
 }
 
+/*
+批量发起投票使用pbui_Type_SmartJsonProtol
+//type:TYPE_MEET_INTERFACE_MEETONNEWVOTING
+//method: send
+{
+"data":
+{
+"voteid":1,
+"timeouts":"600"//
+"flag":"0x001",//发起投票标志 AVOTING_FLAG_NOPOST
+"mem":[1,2,3]//为空表示全部参会人
+}
+}
+
+//批量开始的通知通过pbui_Type_MeetStopNewVoteInfo返回
+//type:TYPE_MEET_INTERFACE_MEETONNEWVOTING
+//method: start
+
+//批量结束的通知通过pbui_Type_MeetStopNewVoteInfo返回
+//type:TYPE_MEET_INTERFACE_MEETONNEWVOTING
+//method: stop
+*/
+
 //投票标志 
 //#define AVOTE_SELFLAG_CHECKIN  0x00000001 //该位为1表示已经签到
 //#define AVOTE_SELFLAG_SUBMIT   0x00000002 //该位为1表示已经提交
@@ -262,7 +286,7 @@ message pbui_Item_MeetSubmitNewVote
 }
 
 //type:TYPE_MEET_INTERFACE_MEETONNEWVOTING
-//method: submit
+//method: submit|如果希望批量提交使用方法update，直接添加多个Item_MeetSubmitNewVote
 message pbui_Type_MeetSubmitNewVote
 {
 	repeated pbui_Item_MeetSubmitNewVote item=1; //
@@ -270,7 +294,8 @@ message pbui_Type_MeetSubmitNewVote
 
 //会议停止、删除投票信息
 //type:TYPE_MEET_INTERFACE_MEETONNEWVOTING
-//method: stop/del
+//call method: stop/del|close批量结束投票,使用此方法会收到批量结束通知
+//callback method: start批量投票开始通知|stop批量结束投票通知
 message pbui_Type_MeetStopNewVoteInfo
 {
 	repeated fixed32 voteid=1; //
@@ -364,6 +389,39 @@ enum Pb_NewVoteOrderId
 {
 Pb_MEET_NEWVOTE_ORDERID_ZERO=0;
 Pb_MEET_NEWVOTE_ORDERID_FTJDPT=1;//1=方图戒毒平台订制投票推送
+/*
+//发送
+{
+"meetid":1,
+"markid":"123",//标识值，执行后会返回该值
+"voteid":[1,2,3]
+} //voteid 为空表示全部投票
+
+//返回
+{
+"meetid":1,
+"markid":"123",//标识值，执行后会返回该值
+"code":200,  //200=成功 其它值是失败
+"message":"成功"
+}
+
+*/
+Pb_NEWVOTE_ORDERID_FTZYYH= 2; //方图中原银行推送会议结果给OA 	
+/*
+//发送
+{
+"meetid":1,
+"markid":"123",//标识值，执行后会返回该值
+}
+
+//返回
+{
+"meetid":1,
+"markid":"123",//标识值，执行后会返回该值
+"code":0, //0=成功 其它值是失败
+"message":"成功"
+}
+*/
 }
 
 //type:TYPE_MEET_INTERFACE_MEETONNEWVOTING
@@ -371,6 +429,6 @@ Pb_MEET_NEWVOTE_ORDERID_FTJDPT=1;//1=方图戒毒平台订制投票推送
 message pbui_Type_MeetNotifyPushNewVoteInfo
 {
 	fixed32  orderid=1;//MEET_NEWVOTE_ORDERID_FTJDPT
-	bytes    pjson=2;	//{"meetid":1,"voteid":[1,2,3]} //voteid 为空表示全部投票
+	bytes    pjson=2;	////见上方json定义
 }
 

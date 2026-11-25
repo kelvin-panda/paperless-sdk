@@ -31,8 +31,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import com.blankj.utilcode.util.LogUtils
-import com.blankj.utilcode.util.ToastUtils
 import com.xlk.paperless.sdk.BuildConfig
 import com.xlk.paperless.sdk.databinding.ActivityOnlyofficeBinding
 import com.xlk.paperless.sdk.databinding.DialogOnlyofficeSettingsBinding
@@ -270,7 +270,8 @@ class OnlyOfficeActivity : AppCompatActivity() {
     // ---------------------------------------------------------------------------------
 
     private fun loadEditor() {
-        val current = prefs.load()
+        var current = prefs.load()
+        Log.d(TAG,"配置值=${current}")
         if (!OnlyOfficeUrls.isHttpUrl(current.serverUrl)) {
             showError("还没有配置 DocumentServer 地址，请先点“设置”填写。")
             return
@@ -278,6 +279,14 @@ class OnlyOfficeActivity : AppCompatActivity() {
         if (!OnlyOfficeUrls.isHttpUrl(current.fileUrl)) {
             showError("文档 URL 无效，请先在“设置”里填写一个 http/https 地址。")
             return
+        }
+        val needsDefaultKey = current.key.isBlank() ||
+                (OnlyOfficeKeys.isDefaultKey(current.key) &&
+                        !OnlyOfficeKeys.isDefaultKeyFor(current.key, current.fileUrl))
+        if (needsDefaultKey) {
+            current = current.copy(key = OnlyOfficeKeys.defaultFor(current.fileUrl))
+            // 首次进入或文件/会议变化时把默认 key 持久化，设置页重新打开仍能看到同一个 key。
+            prefs.key = current.key
         }
 
         settings = current
@@ -452,9 +461,28 @@ class OnlyOfficeActivity : AppCompatActivity() {
         dialogBinding.edtServer.setText(current.serverUrl)
         dialogBinding.edtSecret.setText(current.jwtSecret)
         dialogBinding.edtFileUrl.setText(current.fileUrl)
+        val displayKey = when {
+            current.key.isBlank() -> OnlyOfficeKeys.defaultFor(current.fileUrl)
+            OnlyOfficeKeys.isDefaultKey(current.key) &&
+                    !OnlyOfficeKeys.isDefaultKeyFor(current.key, current.fileUrl) ->
+                OnlyOfficeKeys.defaultFor(current.fileUrl)
+
+            else -> current.key
+        }
+        dialogBinding.edtKey.setText(displayKey)
         dialogBinding.edtCallback.setText(current.callbackBase)
         dialogBinding.edtUser.setText(current.userName)
         dialogBinding.cbEdit.isChecked = current.edit
+
+        // 用户修改文档 URL 时，如果 key 仍是自动生成的默认值，则同步刷新 key。
+        dialogBinding.edtFileUrl.doAfterTextChanged { editable ->
+            val keyText = dialogBinding.edtKey.text?.toString().orEmpty()
+            if (keyText.isBlank() || OnlyOfficeKeys.isDefaultKey(keyText)) {
+                dialogBinding.edtKey.setText(
+                    OnlyOfficeKeys.defaultFor(editable?.toString().orEmpty())
+                )
+            }
+        }
 
         val typeOptions = listOf("自动", "docx", "xlsx", "pptx", "pdf", "doc", "xls", "ppt", "txt")
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, typeOptions)
@@ -467,6 +495,9 @@ class OnlyOfficeActivity : AppCompatActivity() {
             dialogBinding.edtServer.setText(OnlyOfficePrefs.DEFAULT_SERVER)
             dialogBinding.edtSecret.setText(OnlyOfficePrefs.DEFAULT_SECRET)
             dialogBinding.edtFileUrl.setText(OnlyOfficePrefs.DEFAULT_FILE_URL)
+            dialogBinding.edtKey.setText(
+                OnlyOfficeKeys.defaultFor(OnlyOfficePrefs.DEFAULT_FILE_URL)
+            )
             dialogBinding.spType.setSelection(typeOptions.indexOf(OnlyOfficePrefs.DEFAULT_FILE_TYPE))
             dialogBinding.edtCallback.setText("")
             dialogBinding.edtUser.setText(OnlyOfficePrefs.DEFAULT_USER_NAME)
@@ -536,6 +567,15 @@ class OnlyOfficeActivity : AppCompatActivity() {
         val user = binding.edtUser.text?.toString().orEmpty().trim()
             .ifBlank { OnlyOfficePrefs.DEFAULT_USER_NAME }
 
+        val key = binding.edtKey.text?.toString().orEmpty().trim()
+            .ifBlank { OnlyOfficeKeys.defaultFor(fileUrl) }
+        if (!OnlyOfficeKeys.isValid(key)) {
+            return showDialogError(
+                binding,
+                "文档 key 只能包含字母、数字和 - . _ =，长度 1~128"
+            )
+        }
+
         return OnlyOfficeSettings(
             serverUrl = server,
             jwtSecret = binding.edtSecret.text?.toString().orEmpty().trim(),
@@ -545,7 +585,7 @@ class OnlyOfficeActivity : AppCompatActivity() {
             edit = binding.cbEdit.isChecked,
             download = false,
             print = false,
-            key = "",
+            key = key,
             callbackBase = callback,
         )
     }

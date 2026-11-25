@@ -91,6 +91,8 @@ Pb_CMX_MEET_FILE_DATAID_BASE= 1; //目录文件的基本信息
 /*
 {
 "pagenum":3,//页码
+"dirid":3,//针对批注文件，保存原始的目录ID
+"fileid":"0x6b000001",//针对批注文件，保存原始的目录ID
 }
 */
 //typ=COMPLEX_MEET_TYP_MEMFILE
@@ -127,7 +129,7 @@ Pb_CMX_MEET_NEWVOTE_DATAID_BASE= 1; //目录文件的基本信息
 //fun: FUN_One 
 //method:查询、修改
 
-/*修改使用PD_SmartJsonProtol
+/*修改使用pbui_Type_SmartJsonProtol 参见Interface_base.proto
 {
 "typ":1,//Pb_COMPLEX_MEET_TYP_MEMBER
 "flag":1,//PB_COMPLEX_MEET_FLAG_CLEARSAVE表示针对typ的项清空再修改，否则就是更新
@@ -140,8 +142,8 @@ Pb_CMX_MEET_NEWVOTE_DATAID_BASE= 1; //目录文件的基本信息
 */
 
 /*
-查询使用PD_SmartJsonProtol，仅支持查询指定会议的全部
-返回查询使用PD_SmartJsonProtolEx
+查询使用pbui_Type_SmartJsonProtol，仅支持查询指定会议的全部
+返回查询使用pbui_Type_SmartJsonProtolEx
 {
 "data":[
 {"typ":1,"id1":"1,"id2":"0","id3":"0","datid":"1","str":"abc"},
@@ -177,7 +179,7 @@ message pbui_Type_QueComplexMeetInfo
 //call
 //type:TYPE_MEET_INTERFACE_COMPLEXMEETUSERDEF
 //method: 
-//modify|使用Interface_base.proto 中的pbui_Type_SmartJsonProtol  
+//modify|使用Interface_base.proto 中的pbui_Type_SmartJsonProtol   
 //METHOD_MEET_INTERFACE_SINGLEQUERYBYID|使用Type_SingleQueComplexMeetInfo 
 message pbui_Type_SingleQueComplexMeetInfo
 {

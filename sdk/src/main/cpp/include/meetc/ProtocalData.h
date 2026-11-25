@@ -109,6 +109,8 @@ class ProtocalData
 		STAGE_ComplexPublicUserInfo,	//å…¨å±€å¤åˆè‡ªå®šä¹‰æ•°æ®
 		STAGE_ComplexMeetUserInfo,	//ä¼šè®®å¤åˆè‡ªå®šä¹‰æ•°æ®
 		STAGE_NewSystemLog,    //æ–°æ“ä½œæ—¥å¿—ç›¸å…³
+		STAGE_PeopleGroup2,	//äººå‘˜åˆ†ç»„(å¤šå±‚çº§)
+		STAGE_MemberGroup2,	//å‚ä¼šäººå‘˜åˆ†ç»„(å¤šå±‚çº§)
 		STAGE_End,    //ç»“æŸ
 	};
 
@@ -897,7 +899,7 @@ typedef struct{
 #define memperm_postilview				0x00000020		//æ‰¹æ³¨æŸ¥çœ‹æƒé™ -- ä¸ä¿å­˜åˆ°æ•°æ®åº“
 #define memperm_record					0x00000040		//å½•åˆ¶æƒé™ 
 #define memperm_lookvote				0x00000080		//æŠ•ç¥¨æŸ¥çœ‹æƒé™ 
-#define memperm_pushfile				0x00000100      //ÎÄ¼şÍÆËÍÈ¨ÏŞ
+#define memperm_pushfile				0x00000100      //æ–‡ä»¶æ¨é€æƒé™
 
 typedef struct{
 	unsigned int memberid;
@@ -2796,6 +2798,8 @@ typedef struct
 #define devinfo_change		        0x3d	//è®¾å¤‡ä¿¡æ¯å˜æ›´  data=PD_DevsInfo* 
 #define complexpublicuserdef_change		        0x3e	//å…¨å±€å¤åˆè‡ªå®šä¹‰æ•°æ®å˜æ›´  data=PD_ComplexPublicUserInfo* 
 #define complexmeetuserdef_change		        0x3f	//ä¼šè®®å¤åˆè‡ªå®šä¹‰æ•°æ®å˜æ›´  data=PD_ComplexMeetcUserInfo* 
+#define groupofpeople2_change			0x40	//äººå‘˜åˆ†ç»„(å¤šå±‚çº§)å˜æ›´ data=PD_GroupNode_V2å˜é•¿æ•°ç»„ id_change=0;dropæ—¶dataä¸ºUIDæ•°ç»„
+#define groupofmember2_change			0x41	//å‚ä¼šäººå‘˜åˆ†ç»„(å¤šå±‚çº§)å˜æ›´ data=PD_GroupNode_V2å˜é•¿æ•°ç»„ id_change=0;dropæ—¶dataä¸ºUIDæ•°ç»„
 
 
 /*äººå‘˜åˆ†ç»„æˆå‘˜å˜æ›´ / å‚ä¼šäººå‘˜åˆ†ç»„æˆå‘˜å˜æ›´ å‘ç”Ÿæ—¶,åªå‘é€å˜æ›´çš„å¤´éƒ¨æ•°æ®,å®¢æˆ·ç«¯ä¸‹æ‹‰æ¡†åˆ·æ–°è·å–*/
@@ -3297,6 +3301,44 @@ typedef struct
 	//PD_PersonnelInfo  member;//å¡«å……numä¸ªmember
 }PD_MemberInGroup_Query_server;//FUN:FUN_One METHOD:METHOD_Query
 /*-------------------å‚ä¼šäººå‘˜åˆ†ç»„end---------------------*/
+/*-------------------åˆ†ç»„æ ‘(å¤šå±‚çº§)start---------------------*/
+#define GROUP_NAME_MAXLEN	255		//åˆ†ç»„åæœ€å¤§å­—èŠ‚æ•°(ä¸å«ç»“æŸç¬¦)
+#define GROUP_EXT_MAXLEN	8192	//åˆ†ç»„æ‰©å±•æ•°æ®æœ€å¤§å­—èŠ‚æ•°
+
+//ä¿®æ”¹æ—¶ä¿ç•™åŸå€¼
+#define GROUP_NODE_FLAG_KEEP_NAME	0x00000001
+#define GROUP_NODE_FLAG_KEEP_EXT	0x00000002
+#define GROUP_NODE_FLAG_KEEP_PARENT	0x00000004
+//åˆ é™¤æ—¶åŒæ—¶åˆ é™¤æ‰€æœ‰å­åˆ†ç»„
+#define GROUP_NODE_FLAG_DEL_SUBTREE	0x00000008
+
+//stages:STAGE_PeopleGroup2/STAGE_MemberGroup2
+//method:Queryè¯·æ±‚=PD_GroupTree_Query_V2ï¼›Add/Modify/Deleteè¯·æ±‚=PD_GroupList_V2
+//å“åº”=PD_GroupList_V2+å˜é•¿èŠ‚ç‚¹æ•°ç»„
+typedef struct
+{
+	unsigned int	id;			//åˆ†ç»„idï¼Œ0è¡¨ç¤ºæ–°å¢
+	unsigned int	parentid;		//çˆ¶åˆ†ç»„idï¼Œ0è¡¨ç¤ºæ ¹
+	unsigned int	flags;			//GROUP_NODE_FLAG_*
+	unsigned short	namelen;		//åˆ†ç»„åé•¿åº¦(ä¸å«ç»“æŸç¬¦)
+	unsigned short	extlen;			//æ‰©å±•æ•°æ®é•¿åº¦
+	//char name[namelen];	//utf8
+	//char ext[extlen];		//utf8 jsonï¼ŒæœåŠ¡å™¨ä¸è§£æ
+}PD_GroupNode_V2;
+
+typedef struct
+{
+	unsigned int	meetingid;		//äººå‘˜åˆ†ç»„ä¸º0
+	unsigned int	totalnum;
+	//PD_GroupNode_V2;	//å˜é•¿ï¼Œå¡«å……totalnumä¸ª
+}PD_GroupList_V2;
+
+typedef struct
+{
+	unsigned int	meetingid;		//äººå‘˜åˆ†ç»„ä¸º0
+}PD_GroupTree_Query_V2;
+/*-------------------åˆ†ç»„æ ‘(å¤šå±‚çº§)end---------------------*/
+
 
 
 //struct for deleting db records 
@@ -4162,7 +4204,7 @@ typedef struct
 #define AVOTEBASE_FLAG_PSW		0x0000020 //è¡¨ç¤ºæäº¤æ—¶éœ€è¦å‚ä¼šäººå¯†ç è®¤è¯
 #define AVOTEBASE_FLAG_RAND		0x0000040 //è¡¨ç¤ºæŠ•ç¥¨å‘èµ·é€‰é¡¹éšæœºæ˜¾ç¤º
 #define AVOTEBASE_FLAG_LAST		0x0000080 //è¡¨ç¤ºæŠ•ç¥¨æœ«ä½è¡¨å†³
-#define AVOTEBASE_FLAG_BIGPER	0x0000100 //±íÊ¾Í¶Æ±Í¨¹ı°´ÕÕ´óÓÚper£¬Ä¬ÈÏÊÇ´óÓÚµÈÓÚper
+#define AVOTEBASE_FLAG_BIGPER	0x0000100 //è¡¨ç¤ºæŠ•ç¥¨é€šè¿‡æŒ‰ç…§å¤§äºperï¼Œé»˜è®¤æ˜¯å¤§äºç­‰äºper
 
 //å‘èµ·æŠ•ç¥¨æ ‡å¿—
 #define AVOTING_FLAG_NOPOST		0x00000001 //ä¸åœ¨æŠ•å½±æœºä¸Šæ˜¾ç¤ºæŠ•ç¥¨ç»“æœ
@@ -4202,7 +4244,7 @@ typedef struct
 #define AVOTE_SELFLAG_SUBMIT   0x00000002 //è¯¥ä½ä¸º1è¡¨ç¤ºå·²ç»æäº¤
 #define AVOTE_SELFLAG_SIGNDATA 0x00000004 //è¯¥ä½ä¸º1è¡¨ç¤ºæœ‰ç­¾å
 #define AVOTE_SELFLAG_PSWCHECK 0x00000008 //è¯¥ä½ä¸º1è¡¨ç¤ºç»è¿‡å‚ä¼šäººå¯†ç è®¤è¯
-#define AVOTE_SELFLAG_UNVOTE   0x00000010 //¸ÃÎ»Îª1±íÊ¾²Î»áÈËÎ´Í¶Æ±Ä¬ÈÏÌá½»
+#define AVOTE_SELFLAG_UNVOTE   0x00000010 //è¯¥ä½ä¸º1è¡¨ç¤ºå‚ä¼šäººæœªæŠ•ç¥¨é»˜è®¤æäº¤
 
 typedef struct
 {
@@ -4277,37 +4319,37 @@ typedef struct
 }PD_AVoteStartInfo;
 
 /*
-//ÅúÁ¿·¢ÆğÍ¶Æ±
+//æ‰¹é‡å‘èµ·æŠ•ç¥¨
 //stages:STAGE_AVote
-//fun£ºFUN_All
+//funï¼šFUN_All
 //method: METHOD_Start
 {
 "data":
 {
 "voteid":1,
 "timeouts":"600"//
-"flag":"0x001",//·¢ÆğÍ¶Æ±±êÖ¾ AVOTING_FLAG_NOPOST
-"mem":[1,2,3]//Îª¿Õ±íÊ¾È«²¿²Î»áÈË
+"flag":"0x001",//å‘èµ·æŠ•ç¥¨æ ‡å¿— AVOTING_FLAG_NOPOST
+"mem":[1,2,3]//ä¸ºç©ºè¡¨ç¤ºå…¨éƒ¨å‚ä¼šäºº
 }
 }
 
-//ÅúÁ¿·¢ÆğÍ¶Æ±±ä¸ü£¬½öÓÃÓÚdb¹ã²¥¸øsdk
+//æ‰¹é‡å‘èµ·æŠ•ç¥¨å˜æ›´ï¼Œä»…ç”¨äºdbå¹¿æ’­ç»™sdk
 //stages:STAGE_AVote
-//fun£ºFUN_All
+//funï¼šFUN_All
 //method: METHOD_Start
 {
 "data":
 {
-"voteid":1,//Í¶Æ±ID
-"item":{"content":"Í¶Æ±±êÌâ","item":["Í¬Òâ","·´¶Ô"],"time":"47896523","dirid":0},
-"flag":"0x001",//Í¶Æ±±êÖ¾ AVOTEBASE_FLAG_MARK
-"fileid":"",//¹ØÁªµÄÎÄ¼şid
+"voteid":1,//æŠ•ç¥¨ID
+"item":{"content":"æŠ•ç¥¨æ ‡é¢˜","item":["åŒæ„","åå¯¹"],"time":"47896523","dirid":0},
+"flag":"0x001",//æŠ•ç¥¨æ ‡å¿— AVOTEBASE_FLAG_MARK
+"fileid":"",//å…³è”çš„æ–‡ä»¶id
 "type":0,//AVOTEBASE_TYPE_VOTE
 "mode":1,//AVOTEBASE_MODE_AGONYMOUS
 "seltype":0,// AVOTEBASE_SELTYPE_SINGLE
-"timeouts"":600, //¼ÆÊ±½áÊø µ¥Î»£ºÃë
-"per":50,//Í¶Æ±Í¨¹ıÂÊ Ñ¡Ïî1ÒÑÍ¶ÈËÊıÕ¼Ó¦µ½ÈËÊıµÄ±ÈÀı
-"mem":[1,2,3]//²ÎÓëÍ¶Æ±µÄÈËÔ±
+"timeouts"":600, //è®¡æ—¶ç»“æŸ å•ä½ï¼šç§’
+"per":50,//æŠ•ç¥¨é€šè¿‡ç‡ é€‰é¡¹1å·²æŠ•äººæ•°å åº”åˆ°äººæ•°çš„æ¯”ä¾‹
+"mem":[1,2,3]//å‚ä¸æŠ•ç¥¨çš„äººå‘˜
 }
 }
 */
@@ -4613,8 +4655,8 @@ typedef struct
 #define CMX_PUBFILE_DATAID_BASE 1 //ç®¡ç†å‘˜çš„åŸºæœ¬ä¿¡æ¯
 /*
 {
-"psw":"123456",//¹ÜÀíÔ±Ã÷ÎÄÃÜÂë
-"perm":"0x00ffffff"//¹ÜÀíÔ±È¨ÏŞ
+"psw":"123456",//ç®¡ç†å‘˜æ˜æ–‡å¯†ç 
+"perm":"0x00ffffff"//ç®¡ç†å‘˜æƒé™
 }
 */
 
@@ -4641,7 +4683,7 @@ typedef struct
 
 /* jsonç”¨Compactï¼ˆç´§å‡‘/å‹ç¼©ï¼‰é£æ ¼å‡å°‘å­˜å‚¨ç©ºé—´
 {
-<<<<<<< .mine
+"createtime":"456789233000000",//ä¼šè®®åˆ›å»ºçš„UTCæ—¥æœŸ å•ä½æ˜¯å¾®ç§’
 "regularenable":0,//æ˜¯å¦å¯ç”¨ =1å¯ç”¨ï¼Œ=0ä¸å¯ç”¨
 "lastyday":130,//è®°å½•æœ€è¿‘ä¸€æ¬¡åˆ›å»ºçš„å¹´æ—¥struct tm.tm_year
 //æŒ‡å®šæ¬¡æ•°çš„åœæ­¢æ—¶é—´çš„è®¡ç®—æ–¹æ³•æ¯å¤©åˆ™æ˜¯+24*60*60,æŒ‰å‘¨+7*24*60*60ï¼ŒæŒ‰æœˆåˆ™æ˜¯+30*24*60*60
@@ -4649,24 +4691,6 @@ typedef struct
 "mode":0,//0=æ¯å¤©ï¼Œ1=æŒ‰å‘¨ï¼Œ2=æŒ‰æœˆ 
 "days"[1,5],//ä»£è¡¨ä¸€å‘¨ã€ä¸€æœˆçš„ç¬¬å‡ å¤©1=å‘¨ä¸€|æŸæœˆçš„1å·
 "before":"1800"//æå‰å¤šå°‘ç§’åˆ›å»º
-||||||| .r578
-"regularenable":0,//ÊÇ·ñÆôÓÃ =1ÆôÓÃ£¬=0²»ÆôÓÃ
-"lastyday":130,//¼ÇÂ¼×î½üÒ»´Î´´½¨µÄÄêÈÕstruct tm.tm_year
-//Ö¸¶¨´ÎÊıµÄÍ£Ö¹Ê±¼äµÄ¼ÆËã·½·¨Ã¿ÌìÔòÊÇ+24*60*60,°´ÖÜ+7*24*60*60£¬°´ÔÂÔòÊÇ+30*24*60*60
-"stoptime":"456789233",//UTCÃë£¬½ØÖ¹ÈÕÆÚ Îª¿Õ»òÕß0±íÊ¾²»ÏŞÖÆ 
-"mode":0,//0=Ã¿Ìì£¬1=°´ÖÜ£¬2=°´ÔÂ 
-"days"[1,5],//´ú±íÒ»ÖÜ¡¢Ò»ÔÂµÄµÚ¼¸Ìì1=ÖÜÒ»|Ä³ÔÂµÄ1ºÅ
-"before":"1800"//ÌáÇ°¶àÉÙÃë´´½¨
-=======
-"createtime":"456789233000000",//»áÒé´´½¨µÄUTCÈÕÆÚ µ¥Î»ÊÇÎ¢Ãë
-"regularenable":0,//ÊÇ·ñÆôÓÃ =1ÆôÓÃ£¬=0²»ÆôÓÃ
-"lastyday":130,//¼ÇÂ¼×î½üÒ»´Î´´½¨µÄÄêÈÕstruct tm.tm_year
-//Ö¸¶¨´ÎÊıµÄÍ£Ö¹Ê±¼äµÄ¼ÆËã·½·¨Ã¿ÌìÔòÊÇ+24*60*60,°´ÖÜ+7*24*60*60£¬°´ÔÂÔòÊÇ+30*24*60*60
-"stoptime":"456789233",//UTCÃë£¬½ØÖ¹ÈÕÆÚ Îª¿Õ»òÕß0±íÊ¾²»ÏŞÖÆ 
-"mode":0,//0=Ã¿Ìì£¬1=°´ÖÜ£¬2=°´ÔÂ 
-"days"[1,5],//´ú±íÒ»ÖÜ¡¢Ò»ÔÂµÄµÚ¼¸Ìì1=ÖÜÒ»|Ä³ÔÂµÄ1ºÅ
-"before":"1800"//ÌáÇ°¶àÉÙÃë´´½¨
->>>>>>> .r586
 }
 */
 
@@ -4732,8 +4756,8 @@ typedef struct
 #define CMX_MEET_DIR_DATAID_BASE 1 //ç›®å½•æ–‡ä»¶çš„åŸºæœ¬ä¿¡æ¯
 /*
 {
-"hb":"»ã±¨ĞÅÏ¢",
-"lx":"ÁĞÏ¯ĞÅÏ¢"
+"hb":"æ±‡æŠ¥ä¿¡æ¯",
+"lx":"åˆ—å¸­ä¿¡æ¯"
 }
 */
 //typ=COMPLEX_MEET_TYP_FILE

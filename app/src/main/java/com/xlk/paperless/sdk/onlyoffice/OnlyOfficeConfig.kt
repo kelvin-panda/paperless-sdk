@@ -4,7 +4,6 @@ import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.UUID
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
@@ -35,7 +34,15 @@ object OnlyOfficeConfig {
             "document",
             JSONObject().apply {
                 put("fileType", settings.fileType)
-                put("key", newKey())
+                val documentKey = settings.key.trim()
+                put(
+                    "key",
+                    if (documentKey.isNotBlank() && OnlyOfficeKeys.isValid(documentKey)) {
+                        documentKey
+                    } else {
+                        OnlyOfficeKeys.defaultFor(settings.fileUrl)
+                    }
+                )
                 put("title", settings.fileName)
                 put("url", settings.fileUrl)
                 put(
@@ -90,11 +97,6 @@ object OnlyOfficeConfig {
             root.put("token", OnlyOfficeJwt.sign(root.toString(), settings.jwtSecret))
         }
         return root.toString()
-    }
-
-    private fun newKey(): String {
-        val unique = UUID.randomUUID().toString().replace("-", "").take(12)
-        return "paperless-${System.currentTimeMillis()}-$unique"
     }
 }
 

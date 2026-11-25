@@ -4,6 +4,25 @@ option optimize_for = LITE_RUNTIME;
 
 import "Interface_Macro.proto";
 
+//会议签到--signin_complex复合签到数据头
+enum Pb_MeetCMPSignFlag
+{
+Pb_MEET_COMPLEXSIGNIN_FLAG_ZERO=0;
+Pb_MEET_COMPLEXSIGNIN_FLAG_LATE= 0x00000001; //迟到
+Pb_MEET_COMPLEXSIGNIN_FLAG_ASK=  0x00000002; //请假
+Pb_MEET_COMPLEXSIGNIN_FLAG_HELP= 0x00000004; //代签
+}
+
+message pbui_Type_ComplexSignInHdrInfo
+{
+	fixed32		 flag=1;//Pb_MeetCMPSignFlag
+	fixed32      signin_type=2;	//签到类型
+	fixed32      val=3;//占位值自由使用 -- 
+	fixed32		 param=4;//占位值自由使用
+	fixed32      helpnameid=5;//代签人员ID
+	bytes 	     json=6;		//json文本长度+1
+}
+
 //会议签到
 message pbui_Item_MeetSignInDetailInfo
 {
@@ -12,6 +31,8 @@ message pbui_Item_MeetSignInDetailInfo
 	fixed32		signin_type=3;//签到方式 参见Pb_MeetSignType
 	bytes		password=4;//签到密码
 	bytes		psigndata=5; //如果有图片签到则为png图片数据(二进制转hex编码)
+	
+	pbui_Type_ComplexSignInHdrInfo cmplexdata=6;//组合自定义数据 signin_type=Pb_meet_signin_complex才有效
 }
 
 //type:Pb_TYPE_MEET_INTERFACE_MEETSIGN
@@ -31,6 +52,8 @@ message pbui_Type_DoMeetSignIno
 
 	bytes		password=3;//签到密码
 	bytes		psigndata=4; //如果有图片签到则为png图片数据(二进制转hex编码)
+	
+	pbui_Type_ComplexSignInHdrInfo cmplexdata=6;//组合自定义数据 signin_type=Pb_meet_signin_complex才有效
 }
 
 //删除会议签到
