@@ -19,30 +19,7 @@ object OnlyOfficeKeys {
 
     private val VALID_KEY = Regex("^[0-9A-Za-z._=-]{1,128}$")
 
-    /** 自动生成的 key：五段纯数字，最后一段是毫秒时间戳。 */
-    private val DEFAULT_KEY = Regex("^\\d+-\\d+-\\d+-\\d+-\\d+$")
-
     fun isValid(key: String): Boolean = VALID_KEY.matches(key)
-
-    /** 是否是本工具自动生成的默认 key（用于文件/会议变化时自动刷新）。 */
-    fun isDefaultKey(key: String): Boolean = DEFAULT_KEY.matches(key)
-
-    /** 判断默认 key 是否仍与当前会议、参会人、文档 URL 匹配。 */
-    fun isDefaultKeyFor(
-        key: String,
-        fileUrl: String,
-        meetingId: Int = SdkVars.localMeetingId,
-        memberId: Int = SdkVars.localMemberId
-    ): Boolean {
-        if (!isDefaultKey(key)) return false
-        val parts = key.split('-')
-        if (parts.size != 5) return false
-        val (dirId, fileId) = idsFromUrl(fileUrl)
-        return parts[0].toLongOrNull() == meetingId.toLong() &&
-                parts[1].toLongOrNull() == memberId.toLong() &&
-                parts[2].toLongOrNull() == dirId &&
-                parts[3].toLongOrNull() == fileId
-    }
 
     fun defaultFor(
         fileUrl: String,

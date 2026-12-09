@@ -280,12 +280,11 @@ class OnlyOfficeActivity : AppCompatActivity() {
             showError("文档 URL 无效，请先在“设置”里填写一个 http/https 地址。")
             return
         }
-        val needsDefaultKey = current.key.isBlank() ||
-                (OnlyOfficeKeys.isDefaultKey(current.key) &&
-                        !OnlyOfficeKeys.isDefaultKeyFor(current.key, current.fileUrl))
-        if (needsDefaultKey) {
+        // key 只允许在“未设置”时生成默认值。
+        // 目录 ID 不一定包含在文档 URL 里（例如只有 fileid），如果按 URL 反向校验并重写，
+        // 会把用户已经设置好的目录 ID 自动覆盖成 0。
+        if (current.key.isBlank()) {
             current = current.copy(key = OnlyOfficeKeys.defaultFor(current.fileUrl))
-            // 首次进入或文件/会议变化时把默认 key 持久化，设置页重新打开仍能看到同一个 key。
             prefs.key = current.key
         }
 
@@ -461,23 +460,18 @@ class OnlyOfficeActivity : AppCompatActivity() {
         dialogBinding.edtServer.setText(current.serverUrl)
         dialogBinding.edtSecret.setText(current.jwtSecret)
         dialogBinding.edtFileUrl.setText(current.fileUrl)
-        val displayKey = when {
-            current.key.isBlank() -> OnlyOfficeKeys.defaultFor(current.fileUrl)
-            OnlyOfficeKeys.isDefaultKey(current.key) &&
-                    !OnlyOfficeKeys.isDefaultKeyFor(current.key, current.fileUrl) ->
-                OnlyOfficeKeys.defaultFor(current.fileUrl)
-
-            else -> current.key
-        }
-        dialogBinding.edtKey.setText(displayKey)
+        // 已存在的 key 原样展示，不能在打开设置页时按 URL 重新生成。
+        dialogBinding.edtKey.setText(
+            current.key.ifBlank { OnlyOfficeKeys.defaultFor(current.fileUrl) }
+        )
         dialogBinding.edtCallback.setText(current.callbackBase)
         dialogBinding.edtUser.setText(current.userName)
         dialogBinding.cbEdit.isChecked = current.edit
 
-        // 用户修改文档 URL 时，如果 key 仍是自动生成的默认值，则同步刷新 key。
+        // 只在 key 为空时补默认值；已有 key（含用户手填的目录 ID）不能被 URL 变化覆盖。
         dialogBinding.edtFileUrl.doAfterTextChanged { editable ->
             val keyText = dialogBinding.edtKey.text?.toString().orEmpty()
-            if (keyText.isBlank() || OnlyOfficeKeys.isDefaultKey(keyText)) {
+            if (keyText.isBlank()) {
                 dialogBinding.edtKey.setText(
                     OnlyOfficeKeys.defaultFor(editable?.toString().orEmpty())
                 )
